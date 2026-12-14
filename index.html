@@ -1,509 +1,853 @@
 <!DOCTYPE html>
-<html lang="pl" class="dark">
+<html lang="pl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio projektów — pmenclewicz (GitHub)</title>
-  <!-- Tailwind CSS przez CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Czcionka Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script>
-    // Konfiguracja motywów i palety inspirowanej ciemnym interfejsem GitHub
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            ghbg: '#0d1117',
-            ghcard: '#161b22',
-            ghcard2: '#1f242c',
-            ghborder: '#30363d',
-            ghtext: '#e6edf3',
-            ghmuted: '#8b949e',
-            ghlink: '#58a6ff',
-            ghaccent: '#2f81f7',
-            ghbtn: '#238636',
-            ghbtnhover: '#2ea043',
-          },
-        },
-      },
-    };
-  </script>
+  <title>pmenclewicz — Repozytoria i projekty GitHub</title>
   <style>
-    /* Płynne przewijanie oraz czytelne paski przewijania w ciemnym motywie */
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --bg-canvas: #0d1117;
+      --bg-surface: #161b22;
+      --bg-surface-2: #1f242c;
+      --bg-hover: #262c36;
+      --border: #30363d;
+      --border-muted: #21262d;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-muted: #6e7681;
+      --accent: #2f81f7;
+      --accent-hover: #388bfd;
+      --accent-soft: rgba(47, 129, 247, 0.14);
+      --success: #3fb950;
+      --html-color: #e34c26;
+      --python-color: #3572a5;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
-    body {
-      background-color: #0d1117;
-      color: #e6edf3;
+
+    * {
+      box-sizing: border-box;
     }
-    pre::-webkit-scrollbar {
-      height: 8px;
-      width: 8px;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    pre::-webkit-scrollbar-thumb {
-      background: #30363d;
-      border-radius: 9999px;
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
     }
-    pre::-webkit-scrollbar-track {
-      background: #0d1117;
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .brand svg {
+      fill: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-sep {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: #484f58;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #238636;
+      border-color: rgba(240, 246, 252, 0.1);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #2ea043;
+      border-color: rgba(240, 246, 252, 0.2);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: sticky;
+      top: 76px;
+    }
+
+    @media (max-width: 900px) {
+      .profile-card {
+        position: static;
+      }
+    }
+
+    .avatar-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .profile-login {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .profile-sub {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin: 4px 0 14px;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-muted);
+      border-bottom: 1px solid var(--border-muted);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .meta-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meta-val {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-2);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-count {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .repo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .repo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .repo-card:hover {
+      border-color: var(--accent);
+      background: #19202a;
+      transform: translateY(-1px);
+    }
+
+    .repo-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .repo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .repo-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .repo-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    .badge-public {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+
+    .repo-desc {
+      margin: 8px 0 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-muted);
+      color: var(--text-secondary);
+    }
+
+    .repo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-muted);
+      font-size: 12px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .lang-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .lang-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .lang-dot.html {
+      background: var(--html-color);
+    }
+
+    .lang-dot.python {
+      background: var(--python-color);
+    }
+
+    .repo-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 4, 9, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(960px, 100%);
+      max-height: 88vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .modal-body {
+      padding: 0;
+      overflow: auto;
+      background: var(--bg-canvas);
+    }
+
+    pre.code-view {
+      margin: 0;
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--success);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
-<body class="min-h-screen bg-ghbg text-ghtext font-sans antialiased selection:bg-ghaccent/30 selection:text-white">
-  <!-- Górny pasek nawigacji -->
-  <header class="sticky top-0 z-30 border-b border-ghborder bg-ghcard/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-3">
-        <!-- Prosty monogram w SVG -->
-        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-ghborder bg-ghcard2 font-mono text-sm font-bold text-ghlink" aria-hidden="true">
-          PM
-        </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold">
-            <a href="https://github.com/pmenclewicz" target="_blank" rel="noopener noreferrer" class="text-ghlink hover:underline">
-              pmenclewicz
-            </a>
-            <span class="text-ghmuted">/</span>
-            <span class="text-ghtext">projekty</span>
-          </div>
-          <p class="text-xs text-ghmuted">Spis publicznych repozytoriów i narzędzi AI / automatyzacji</p>
-        </div>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg height="24" viewBox="0 0 16 16" width="24" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        <span>pmenclewicz</span>
+        <span class="brand-sep">/</span>
+        <span>projekty</span>
       </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <a href="#wdrozenie-pages" class="rounded-md border border-ghborder bg-ghcard2 px-3 py-1.5 text-xs sm:text-sm font-medium text-ghtext hover:border-ghmuted transition">
-          GitHub Pages
-        </a>
-        <a href="https://github.com/pmenclewicz?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md bg-ghbtn px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white hover:bg-ghbtnhover transition">
-          <span>Profil GitHub</span>
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="openSourceBtn">Kod źródłowy strony</button>
+        <a class="btn btn-primary" href="https://github.com/pmenclewicz?tab=repositories" target="_blank" rel="noopener noreferrer">
+          Profil na GitHubie
         </a>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-    <!-- Nagłówek profilu i pasek statystyk -->
-    <section class="rounded-xl border border-ghborder bg-ghcard p-6 sm:p-8">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-        <div class="space-y-3 max-w-3xl">
-          <div class="inline-flex items-center gap-2 rounded-full border border-ghborder bg-ghcard2 px-3 py-1 text-xs font-medium text-ghmuted">
-            <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-            Katalog repozytoriów • @pmenclewicz
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Spis projektów użytkownika <span class="text-ghlink">pmenclewicz</span>
-          </h1>
-          <p class="text-sm sm:text-base leading-relaxed text-ghmuted">
-            Przegląd publicznych projektów z konta GitHub: lokalne sortowanie sesji zdjęciowych z wykorzystaniem
-            <code class="text-ghtext">qwen2.5vl:7b</code> i potoku CPU + GPU, generowanie przepisów A4 przez GitHub Actions i LLM,
-            automatyczna publikacja trendów oraz narzędzia porządkujące pliki.
-          </p>
-        </div>
+  <div class="container">
+    <aside class="profile-card">
+      <div class="avatar-box" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="60" height="60">
+          <rect x="20" y="6" width="8" height="14" fill="#c79e72" />
+          <rect x="44" y="6" width="8" height="14" fill="#c79e72" />
+          <rect x="12" y="20" width="48" height="20" fill="#c79e72" />
+          <rect x="24" y="40" width="8" height="16" fill="#c79e72" />
+          <rect x="40" y="40" width="8" height="16" fill="#c79e72" />
+        </svg>
+      </div>
+      <h1 class="profile-login">pmenclewicz</h1>
+      <p class="profile-sub">Spis publicznych repozytoriów i narzędzi automatyzacji</p>
 
-        <!-- Pasek szybkich statystyk -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 lg:w-72 shrink-0">
-          <div class="rounded-lg border border-ghborder bg-ghbg px-4 py-3">
-            <div class="text-xs text-ghmuted">Publiczne repozytoria</div>
-            <div class="mt-0.5 text-xl font-bold text-white">5 projektów</div>
-          </div>
-          <div class="rounded-lg border border-ghborder bg-ghbg px-4 py-3">
-            <div class="text-xs text-ghmuted">Użytkownik</div>
-            <a href="https://github.com/pmenclewicz" target="_blank" rel="noopener noreferrer" class="mt-0.5 block font-mono text-sm font-medium text-ghlink hover:underline">
-              @pmenclewicz
-            </a>
-          </div>
-          <div class="rounded-lg border border-ghborder bg-ghbg px-4 py-3">
-            <div class="text-xs text-ghmuted">Widok pełnej listy</div>
-            <a href="https://github.com/pmenclewicz?tab=repositories" target="_blank" rel="noopener noreferrer" class="mt-0.5 block font-mono text-xs text-ghlink hover:underline truncate">
-              github.com/pmenclewicz?tab=repositories
-            </a>
-          </div>
+      <div class="profile-stats">
+        <div>
+          <span class="stat-num" id="totalReposStat">5</span>
+          <span class="stat-label">Repozytoria</span>
+        </div>
+        <div>
+          <span class="stat-num">3</span>
+          <span class="stat-label">HTML</span>
+        </div>
+        <div>
+          <span class="stat-num">1</span>
+          <span class="stat-label">Python</span>
         </div>
       </div>
-    </section>
 
-    <!-- Wyszukiwarka i filtry języka -->
-    <section aria-label="Filtrowanie projektów" class="rounded-xl border border-ghborder bg-ghcard p-4 sm:p-5 space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <!-- Pole wyszukiwania -->
-        <div class="relative flex-1">
-          <label for="project-search" class="sr-only">Szukaj projektu po nazwie, technologii lub opisie</label>
+      <ul class="meta-list">
+        <li class="meta-item">
+          <span>Widoczność</span>
+          <span class="meta-val">Public</span>
+        </li>
+        <li class="meta-item">
+          <span>Ostatnia aktualizacja</span>
+          <span class="meta-val">7 min temu</span>
+        </li>
+        <li class="meta-item">
+          <span>Konto</span>
+          <a href="https://github.com/pmenclewicz" target="_blank" rel="noopener noreferrer">@pmenclewicz</a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-col">
+      <div class="section-header">
+        <h2 class="section-title">Repozytoria</h2>
+        <span class="section-count" id="visibleCountLabel">Wyświetlono 5 z 5 repozytoriów</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
           <input
-            id="project-search"
             type="search"
-            placeholder="Szukaj repozytorium (np. sorter_zdjec, Ollama, przepisy, Rust, Tauri, GitHub Actions)..."
-            class="w-full rounded-lg border border-ghborder bg-ghbg px-4 py-2.5 text-sm text-ghtext placeholder-ghmuted focus:border-ghlink focus:outline-none transition"
+            id="searchInput"
+            class="search-input"
+            placeholder="Szukaj po nazwie, opisie lub tagu (np. sorter, przepisy, Python)..."
+            aria-label="Szukaj repozytoriów"
           />
         </div>
-
-        <!-- Przyciski filtrów języka -->
-        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtr języka głównego">
-          <button type="button" data-lang="All" class="lang-filter-btn rounded-lg border border-ghlink bg-ghaccent/20 px-3.5 py-2 text-xs sm:text-sm font-medium text-white transition">
-            Wszystkie (5)
-          </button>
-          <button type="button" data-lang="HTML" class="lang-filter-btn rounded-lg border border-ghborder bg-ghbg px-3.5 py-2 text-xs sm:text-sm font-medium text-ghmuted hover:text-white hover:border-ghmuted transition">
-            HTML (4)
-          </button>
-          <button type="button" data-lang="Python" class="lang-filter-btn rounded-lg border border-ghborder bg-ghbg px-3.5 py-2 text-xs sm:text-sm font-medium text-ghmuted hover:text-white hover:border-ghmuted transition">
-            Python (1)
-          </button>
+        <div class="filter-tabs" role="tablist" aria-label="Filtr języka">
+          <button type="button" class="tab-btn active" data-lang="ALL">Wszystkie (5)</button>
+          <button type="button" class="tab-btn" data-lang="HTML">HTML (3)</button>
+          <button type="button" class="tab-btn" data-lang="Python">Python (1)</button>
         </div>
       </div>
 
-      <!-- Informacja o liczbie widocznych wyników -->
-      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-ghborder/70 pt-3 text-xs text-ghmuted">
-        <span id="results-counter">Wyświetlanie 5 z 5 repozytoriów</span>
-        <button id="reset-filters-btn" type="button" class="text-ghlink hover:underline hidden">
-          Wyczyść filtry
-        </button>
-      </div>
-    </section>
+      <section class="repo-grid" id="repoGrid" aria-live="polite"></section>
+    </main>
+  </div>
 
-    <!-- Siatka kart projektów -->
-    <section id="lista-projektow" aria-label="Lista repozytoriów">
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-
-      <!-- Komunikat, gdy wyszukiwanie nic nie dopasuje -->
-      <div id="empty-state" class="hidden rounded-xl border border-ghborder bg-ghcard p-8 text-center space-y-2">
-        <p class="text-base font-semibold text-white">Brak projektów spełniających kryteria</p>
-        <p class="text-sm text-ghmuted">Zmień hasło wyszukiwania lub wybierz inny filtr języka.</p>
-      </div>
-    </section>
-
-    <!-- Instrukcja wdrożenia na GitHub Pages -->
-    <section id="wdrozenie-pages" class="rounded-xl border border-ghborder bg-ghcard p-6 sm:p-8 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-white">Jak opublikować ten spis na GitHub Pages</h2>
-          <p class="text-sm text-ghmuted mt-1">
-            Zapisz ten plik jako <code class="text-ghtext">index.html</code> w repozytorium <code class="text-ghtext">pmenclewicz.github.io</code> lub w dedykowanym repozytorium portfolio.
-          </p>
+  <div class="modal-backdrop" id="sourceModal" role="dialog" aria-modal="true" aria-labelledby="sourceModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="sourceModalTitle">index.html — kod źródłowy</h3>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-primary" id="copySourceBtn">Kopiuj kod</button>
+          <button type="button" class="btn" id="closeSourceBtn">Zamknij</button>
         </div>
-        <button id="copy-pages-guide-btn" type="button" class="self-start sm:self-auto rounded-lg border border-ghborder bg-ghcard2 px-3.5 py-2 text-xs sm:text-sm font-medium text-ghtext hover:border-ghlink hover:text-white transition">
-          Kopiuj polecenia Git
-        </button>
       </div>
-
-      <ol class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-        <li class="rounded-lg border border-ghborder bg-ghbg p-4 space-y-1.5">
-          <div class="font-mono text-xs font-semibold text-ghlink">KROK 1 • REPOZYTORIUM</div>
-          <div class="font-semibold text-white">Utwórz repozytorium publiczne</div>
-          <p class="text-xs leading-relaxed text-ghmuted">
-            Nazwij je <code class="text-ghtext">pmenclewicz.github.io</code> (adres główny) albo np. <code class="text-ghtext">projekty</code> (adres <code class="text-ghtext">pmenclewicz.github.io/projekty/</code>).
-          </p>
-        </li>
-        <li class="rounded-lg border border-ghborder bg-ghbg p-4 space-y-1.5">
-          <div class="font-mono text-xs font-semibold text-ghlink">KROK 2 • PLIK index.html</div>
-          <div class="font-semibold text-white">Umieść plik w katalogu głównym</div>
-          <p class="text-xs leading-relaxed text-ghmuted">
-            Zapisz kod jako <code class="text-ghtext">index.html</code> w gałęzi <code class="text-ghtext">main</code> i wyślij do repozytorium GitHub.
-          </p>
-        </li>
-        <li class="rounded-lg border border-ghborder bg-ghbg p-4 space-y-1.5">
-          <div class="font-mono text-xs font-semibold text-ghlink">KROK 3 • AKTYWACJA PAGES</div>
-          <div class="font-semibold text-white">Włącz Deploy from a branch</div>
-          <p class="text-xs leading-relaxed text-ghmuted">
-            Wejdź w <strong>Settings → Pages</strong>, wybierz źródło <strong>Deploy from a branch</strong>, gałąź <code class="text-ghtext">main</code> i katalog <code class="text-ghtext">/ (root)</code>.
-          </p>
-        </li>
-      </ol>
-
-      <pre class="overflow-x-auto rounded-lg border border-ghborder bg-ghbg p-4 font-mono text-xs leading-relaxed text-ghtext"><code id="git-deploy-snippet">git clone https://github.com/pmenclewicz/pmenclewicz.github.io.git
-cd pmenclewicz.github.io
-# Skopiuj ten plik jako index.html do katalogu głównego repozytorium
-git add index.html
-git commit -m "Dodaj stronę portfolio projektów pmenclewicz"
-git push -u origin main</code></pre>
-
-      <div id="copy-status-msg" class="hidden rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-300">
-        Skopiowano polecenia Git do schowka.
+      <div class="modal-body">
+        <pre class="code-view" id="sourceCodeBlock"></pre>
       </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-ghborder bg-ghcard mt-12">
-    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-2 px-4 py-6 sm:px-6 lg:px-8 text-xs text-ghmuted">
-      <span>Portfolio repozytoriów • <a href="https://github.com/pmenclewicz" target="_blank" rel="noopener noreferrer" class="text-ghlink hover:underline">github.com/pmenclewicz</a></span>
-      <span>5 publicznych repozytoriów • Motyw ciemny GitHub</span>
     </div>
-  </footer>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <script>
-    // Dane 5 publicznych repozytoriów użytkownika pmenclewicz
-    const PROJECTS = [
+    const REPOSITORIES = [
       {
-        name: 'sorter_zdjec',
-        url: 'https://github.com/pmenclewicz/sorter_zdjec',
-        pagesUrl: 'https://pmenclewicz.github.io/sorter_zdjec/',
-        primaryLanguage: 'HTML',
-        dotColor: '#e34c26',
-        stack: ['HTML', 'Python', 'Ollama', 'qwen2.5vl:7b', 'CPU + GPU (Vulkan)'],
-        activityNote: 'Zaktualizowano 7 minut temu',
+        name: "sorter_zdjec",
+        webUrl: "https://pmenclewicz.github.io/sorter_zdjec/",
+        repoUrl: "https://github.com/pmenclewicz/sorter_zdjec",
+        visibility: "Public",
+        language: "HTML",
+        updatedLabel: "Updated 7 minutes ago",
         description:
-          'Potok CPU + GPU oraz interfejs oparty na HTML / Pythonie i modelu Ollama (qwen2.5vl:7b) do grupowania zdjęć w sesje czasowe, odczytu GPS z EXIF i porządkowania do struktury YYYY/YYYY_MM_Month/DD_EventName z raportem CSV.',
+          "Sorter zdjęć wakacyjnych oparty o sesje czasowe, metadane EXIF/GPS i lokalny model wizyjny Qwen2.5-VL (Ollama) wraz z interfejsem Streamlit oraz dokumentacją.",
+        tags: ["Qwen2.5-VL", "Ollama", "EXIF / GPS", "Streamlit"]
       },
       {
-        name: 'przepisy',
-        url: 'https://github.com/pmenclewicz/przepisy',
-        pagesUrl: 'https://pmenclewicz.github.io/przepisy/',
-        primaryLanguage: 'HTML',
-        dotColor: '#e34c26',
-        stack: ['HTML', 'Python', 'GitHub Actions', 'LLM'],
-        activityNote: 'Zaktualizowano 6 godzin temu',
+        name: "przepisy",
+        webUrl: "https://pmenclewicz.github.io/przepisy/",
+        repoUrl: "https://github.com/pmenclewicz/przepisy",
+        visibility: "Public",
+        language: "HTML",
+        updatedLabel: "Updated 6 hours ago",
         description:
-          'Automatyzacja z wykorzystaniem HTML, Pythona, GitHub Actions oraz modeli LLM generująca przejrzyste przepisy kulinarne przygotowane do wydruku na pojedynczej stronie A4.',
+          "Katalog przepisów kulinarnych publikowany w sieci z przejrzystym interfejsem i szybkim dostępem do receptur.",
+        tags: ["Kulinaria", "Katalog WWW", "Przepisy"]
       },
       {
-        name: 'dzis-ai',
-        url: 'https://github.com/pmenclewicz/dzis-ai',
-        pagesUrl: 'https://pmenclewicz.github.io/dzis-ai/',
-        primaryLanguage: 'HTML',
-        dotColor: '#e34c26',
-        stack: ['HTML', 'Web'],
-        activityNote: 'Zaktualizowano wczoraj',
+        name: "dzis-ai",
+        webUrl: "https://pmenclewicz.github.io/dzis-ai/",
+        repoUrl: "https://github.com/pmenclewicz/dzis-ai",
+        visibility: "Public",
+        language: "HTML",
+        updatedLabel: "Updated yesterday",
         description:
-          'Projekt webowy oparty na HTML poświęcony bieżącym tematom, podsumowaniom i narzędziom związanym ze sztuczną inteligencją.',
+          "Projekt webowy poświęcony bieżącym informacjom i zestawieniom związanym ze sztuczną inteligencją.",
+        tags: ["AI", "Web", "Aktualności"]
       },
       {
-        name: 'coWsieci',
-        url: 'https://github.com/pmenclewicz/coWsieci',
-        pagesUrl: 'https://pmenclewicz.github.io/coWsieci/',
-        primaryLanguage: 'Python',
-        dotColor: '#3572A5',
-        stack: ['Python', 'GitHub Actions', 'APIs'],
-        activityNote: 'Zaktualizowano w zeszłym tygodniu',
+        name: "coWsieci",
+        webUrl: "https://pmenclewicz.github.io/coWsieci/",
+        repoUrl: "https://github.com/pmenclewicz/coWsieci",
+        visibility: "Public",
+        language: "Python",
+        updatedLabel: "Updated last week",
         description:
-          'Bot i potok webowy w języku Python zautomatyzowany przez GitHub Actions oraz zewnętrzne API do śledzenia i publikowania bieżących trendów z sieci.',
+          "Automatyczny skrypt i system publikacji w języku Python monitorujący oraz porządkujący treści pojawiające się w sieci.",
+        tags: ["Python", "Automatyzacja", "Sieć"]
       },
       {
-        name: 'fileflow',
-        url: 'https://github.com/pmenclewicz/fileflow',
-        pagesUrl: 'https://pmenclewicz.github.io/fileflow/',
-        primaryLanguage: 'HTML',
-        dotColor: '#e34c26',
-        stack: ['HTML', 'Rust', 'Tauri', 'TypeScript', 'Lokalne AI'],
-        activityNote: 'Zaktualizowano 14 wrz',
+        name: "fileflow",
+        webUrl: "https://pmenclewicz.github.io/fileflow/",
+        repoUrl: "https://github.com/pmenclewicz/fileflow",
+        visibility: "Public",
+        language: "HTML",
+        updatedLabel: "Updated on Sep 14",
         description:
-          'Narzędzie do porządkowania plików łączące interfejs HTML / TypeScript, zaplecze Rust + Tauri oraz lokalne AI do inteligentnej organizacji zasobów na komputerze.',
-      },
+          "Narzędzie i interfejs do porządkowania oraz przepływu plików z naciskiem na przejrzystą organizację zasobów.",
+        tags: ["Pliki", "Organizacja", "Workflow"]
+      }
     ];
 
-    let activeLang = 'All';
-    let searchQuery = '';
+    let activeLang = "ALL";
+    let searchQuery = "";
 
-    // Bezpieczne escapowanie tekstu wstawianego do szablonów HTML
-    function escapeHtml(value) {
-      return String(value)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    const repoGrid = document.getElementById("repoGrid");
+    const searchInput = document.getElementById("searchInput");
+    const visibleCountLabel = document.getElementById("visibleCountLabel");
+    const toastBox = document.getElementById("toastBox");
+    const sourceModal = document.getElementById("sourceModal");
+    const sourceCodeBlock = document.getElementById("sourceCodeBlock");
+
+    function showToast(message) {
+      toastBox.textContent = message;
+      toastBox.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastBox.classList.remove("show");
+      }, 2400);
     }
 
-    // Renderowanie kart repozytoriów na podstawie aktywnego filtra i wyszukiwania
-    function renderProjects() {
-      const gridEl = document.getElementById('projects-grid');
-      const emptyEl = document.getElementById('empty-state');
-      const counterEl = document.getElementById('results-counter');
-      const resetBtn = document.getElementById('reset-filters-btn');
+    function openWebSite(url) {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
 
-      if (!gridEl || !emptyEl || !counterEl) return;
-
-      const normalizedQuery = searchQuery.trim().toLowerCase();
-
-      const filtered = PROJECTS.filter((project) => {
-        const matchesLang = activeLang === 'All' || project.primaryLanguage === activeLang;
-        if (!matchesLang) return false;
-
-        if (!normalizedQuery) return true;
-
-        const searchableText = [
-          project.name,
-          project.primaryLanguage,
-          project.activityNote,
-          project.description,
-          ...project.stack,
+    function renderRepos() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = REPOSITORIES.filter((repo) => {
+        const matchesLang = activeLang === "ALL" || repo.language === activeLang;
+        const haystack = [
+          repo.name,
+          repo.description,
+          repo.language,
+          ...repo.tags
         ]
-          .join(' ')
+          .join(" ")
           .toLowerCase();
-
-        return searchableText.includes(normalizedQuery);
+        const matchesQuery = !q || haystack.includes(q);
+        return matchesLang && matchesQuery;
       });
 
-      counterEl.textContent = `Wyświetlanie ${filtered.length} z ${PROJECTS.length} repozytoriów`;
+      visibleCountLabel.textContent = `Wyświetlono ${filtered.length} z ${REPOSITORIES.length} repozytoriów`;
 
-      const hasActiveFilter = activeLang !== 'All' || normalizedQuery.length > 0;
-      if (resetBtn) {
-        resetBtn.classList.toggle('hidden', !hasActiveFilter);
-      }
-
-      if (filtered.length === 0) {
-        gridEl.innerHTML = '';
-        emptyEl.classList.remove('hidden');
+      if (!filtered.length) {
+        repoGrid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            Brak repozytoriów spełniających kryteria filtrowania.
+          </div>
+        `;
         return;
       }
 
-      emptyEl.classList.add('hidden');
-      gridEl.innerHTML = filtered
-        .map((project) => {
-          const stackBadges = project.stack
-            .map(
-              (item) =>
-                `<span class="rounded-md border border-ghborder bg-ghbg px-2 py-0.5 font-mono text-[11px] text-ghmuted">${escapeHtml(item)}</span>`
-            )
-            .join('');
+      repoGrid.innerHTML = filtered
+        .map((repo) => {
+          const dotClass = repo.language === "Python" ? "python" : "html";
+          const tagsHtml = repo.tags.map((t) => `<span class="tag">${t}</span>`).join("");
 
           return `
-            <article class="flex flex-col justify-between rounded-xl border border-ghborder bg-ghcard p-5 hover:border-ghlink/70 transition">
-              <div class="space-y-3">
-                <div class="flex flex-wrap items-start justify-between gap-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <svg class="h-4 w-4 shrink-0 text-ghmuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-                    </svg>
-                    <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="truncate text-base sm:text-lg font-bold text-ghlink hover:underline">
-                      ${escapeHtml(project.name)}
-                    </a>
+            <article
+              class="repo-card"
+              tabindex="0"
+              role="link"
+              aria-label="Otwórz stronę WWW projektu ${repo.name}"
+              onclick="openWebSite('${repo.webUrl}')"
+              onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openWebSite('${repo.webUrl}'); }"
+            >
+              <div>
+                <div class="repo-top">
+                  <div class="repo-name-row">
+                    <a class="repo-name" href="${repo.webUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${repo.name}</a>
+                    <span class="badge-public">${repo.visibility}</span>
                   </div>
-                  <span class="rounded-full border border-ghborder bg-ghbg px-2.5 py-0.5 text-xs font-medium text-ghmuted">
-                    Public
-                  </span>
+                  <span>${repo.updatedLabel}</span>
                 </div>
-
-                <p class="text-sm leading-relaxed text-ghtext/90">
-                  ${escapeHtml(project.description)}
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  ${stackBadges}
-                </div>
+                <p class="repo-desc">${repo.description}</p>
+                <div class="tag-row">${tagsHtml}</div>
               </div>
-
-              <div class="mt-5 border-t border-ghborder/70 pt-3.5 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ghmuted">
-                  <span class="inline-flex items-center gap-1.5 font-medium text-ghtext">
-                    <span class="h-2.5 w-2.5 rounded-full" style="background-color: ${escapeHtml(project.dotColor)};" aria-hidden="true"></span>
-                    ${escapeHtml(project.primaryLanguage)}
-                  </span>
-                  <span>${escapeHtml(project.activityNote)}</span>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-ghlink hover:underline">
-                    <span>Repozytorium GitHub</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a href="${escapeHtml(project.pagesUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-ghmuted hover:text-ghlink transition">
-                    Pages: /${escapeHtml(project.name)}/
-                  </a>
+              <div class="repo-footer">
+                <span class="lang-indicator">
+                  <span class="lang-dot ${dotClass}"></span>
+                  ${repo.language}
+                </span>
+                <div class="repo-links">
+                  <a href="${repo.repoUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Kod na GitHubie</a>
+                  <a href="${repo.webUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Strona WWW →</a>
                 </div>
               </div>
             </article>
           `;
         })
-        .join('');
+        .join("");
     }
 
-    // Aktualizacja wizualnego stanu przycisków filtra języka
-    function updateLangButtons() {
-      const buttons = document.querySelectorAll('.lang-filter-btn');
-      buttons.forEach((btn) => {
-        const isSelected = btn.getAttribute('data-lang') === activeLang;
-        if (isSelected) {
-          btn.className =
-            'lang-filter-btn rounded-lg border border-ghlink bg-ghaccent/20 px-3.5 py-2 text-xs sm:text-sm font-medium text-white transition';
-        } else {
-          btn.className =
-            'lang-filter-btn rounded-lg border border-ghborder bg-ghbg px-3.5 py-2 text-xs sm:text-sm font-medium text-ghmuted hover:text-white hover:border-ghmuted transition';
-        }
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLang = btn.dataset.lang;
+        renderRepos();
       });
-    }
-
-    // Kopiowanie poleceń Git do schowka (z obsługą awaryjną execCommand)
-    function copyDeploySnippet() {
-      const snippetEl = document.getElementById('git-deploy-snippet');
-      const msgEl = document.getElementById('copy-status-msg');
-      if (!snippetEl) return;
-
-      const text = snippetEl.textContent || '';
-
-      function showConfirmation() {
-        if (!msgEl) return;
-        msgEl.classList.remove('hidden');
-        setTimeout(() => {
-          msgEl.classList.add('hidden');
-        }, 2200);
-      }
-
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showConfirmation();
-      } catch (err) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(showConfirmation).catch(() => {});
-        }
-      }
-    }
-
-    // Inicjalizacja nasłuchiwania zdarzeń po załadowaniu DOM
-    document.addEventListener('DOMContentLoaded', () => {
-      const searchInput = document.getElementById('project-search');
-      const resetBtn = document.getElementById('reset-filters-btn');
-      const copyBtn = document.getElementById('copy-pages-guide-btn');
-      const langButtons = document.querySelectorAll('.lang-filter-btn');
-
-      if (searchInput) {
-        searchInput.addEventListener('input', (event) => {
-          searchQuery = event.target.value || '';
-          renderProjects();
-        });
-      }
-
-      langButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeLang = btn.getAttribute('data-lang') || 'All';
-          updateLangButtons();
-          renderProjects();
-        });
-      });
-
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          activeLang = 'All';
-          searchQuery = '';
-          if (searchInput) searchInput.value = '';
-          updateLangButtons();
-          renderProjects();
-        });
-      }
-
-      if (copyBtn) {
-        copyBtn.addEventListener('click', copyDeploySnippet);
-      }
-
-      renderProjects();
     });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderRepos();
+    });
+
+    function getFullHtmlSource() {
+      return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    }
+
+    document.getElementById("openSourceBtn").addEventListener("click", () => {
+      sourceCodeBlock.textContent = getFullHtmlSource();
+      sourceModal.classList.add("open");
+    });
+
+    document.getElementById("closeSourceBtn").addEventListener("click", () => {
+      sourceModal.classList.remove("open");
+    });
+
+    sourceModal.addEventListener("click", (e) => {
+      if (e.target === sourceModal) {
+        sourceModal.classList.remove("open");
+      }
+    });
+
+    document.getElementById("copySourceBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(getFullHtmlSource());
+        showToast("Skopiowano kod źródłowy index.html do schowka.");
+      } catch {
+        showToast("Nie udało się automatycznie skopiować — zaznacz kod ręcznie.");
+      }
+    });
+
+    renderRepos();
   </script>
 </body>
 </html>
